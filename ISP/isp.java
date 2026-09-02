@@ -1,4 +1,3 @@
-```java
 interface RiderInterface {
     void bookRide();
     void payRide();
@@ -59,4 +58,3 @@ public class Main {
         driver.endRide();
     }
 }
-```
