@@ -2,6 +2,51 @@
 using namespace std;
 
 class BurgerMeal{
+    public:
+
+        class BurgerBuilder{
+            //Required
+            private:
+               string bunType;
+               string patty;
+            
+            //Optional
+                string side;
+                bool hasCheese;
+                vector<string> toppings;
+                string drink;
+                
+                
+            public:
+                friend class BurgerMeal;
+
+                BurgerBuilder(string bunType, string patty){
+                    this -> bunType = bunType;
+                    this -> patty = patty;
+                    this->hasCheese = false; // 3. Initialize to prevent garbage values
+                }
+                
+                BurgerBuilder& withCheese(bool hasCheese){
+                    this -> hasCheese = hasCheese;
+                    return *this;
+                }
+                
+                BurgerBuilder& withToppings(const vector<string> &toppings){
+                    this -> toppings = toppings;
+                    return *this;
+                }
+                BurgerBuilder& withDrink(string drink){
+                    this -> drink = drink;
+                    return *this;
+                }
+                BurgerBuilder& withSide(string side){
+                    this -> side = side;
+                    return *this;
+                }
+                BurgerMeal build(){
+                    return BurgerMeal(*this);
+                }
+        };
     //Required
     private:
         const string bunType;
@@ -23,51 +68,9 @@ class BurgerMeal{
             toppings(builder.toppings),
             drink(builder.drink){
         }
-    
-    public:
-        class BurgerBuilder{
-            //Required
-            private:
-               string bunType;
-               string patty;
-            
-            //Optional
-                string side;
-                bool hasCheese;
-                vector<string> toppings;
-                string drink;
-                
-                
-            public:
-                friend class BurgerMeal;
 
-                BurgerBuilder(string bunType, string patty){
-                    this -> bunType = bunType;
-                    this -> patty = patty;
-                }
-                
-                BurgerBuilder& hasCheese(bool hasCheese){
-                    this -> hasCheese = hasCheese;
-                    return *this;
-                }
-                
-                BurgerBuilder& withToppings(vector<string> &toppings){
-                    this -> toppings = toppings;
-                    return *this;
-                }
-                BurgerBuilder& withDrink(string drink){
-                    this -> drink = drink;
-                    return *this;
-                }
-                BurgerBuilder& withSide(string side){
-                    this -> side = side;
-                    return *this;
-                }
-                BurgerMeal build(){
-                    return BurgerMeal(*this);
-                }
-        };
 };
+
 
 
 int main(){
