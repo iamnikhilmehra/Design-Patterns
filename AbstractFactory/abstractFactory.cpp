@@ -1,4 +1,22 @@
+/*
+              RegionFactory
+              /           \
+             /             \
+    IndiaFactory          USFactory
+       /    \               /    \
+      /      \             /      \
+ Razorpay   PayU       Stripe    Paypal
+     |        |            |        |
+     +--------+------------+--------+
+              |
+       PaymentGateway
+                  
 
+IndiaFactory -> GSTInvoice
+USFactory    -> USInvoice
+*/
+
+    
 #include<bits/stdc++.h>
 using namespace std;
 
