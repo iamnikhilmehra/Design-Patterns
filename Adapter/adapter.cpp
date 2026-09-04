@@ -1,5 +1,3 @@
-
-
 #include<bits/stdc++.h>
 using namespace std;
 
@@ -62,6 +60,22 @@ int main(){
     CheckoutService checkoutService(&razorpayAdapter);
     
     checkoutService.checkout("123", 1000);
+
+    /*
+        // using new keyword, you need to manually delete the objects from the heap memory.
+        RazorpayAPI* api = new RazorpayAPI();
+        
+        RazorpayAdapter* adapter = new RazorpayAdapter(api);
+        
+        CheckoutService* service = new CheckoutService(adapter);
+        
+        service->checkout("123", 1000);
+        
+        // Need cleanup
+        delete service;
+        delete adapter;
+        delete api;
+    */
     
     return 0;
 }
