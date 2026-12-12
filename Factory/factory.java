@@ -37,8 +37,12 @@ class LogisticsFactory {
         else if (mode.equals("Train")) {
             return new Train();
         }
+        else if (mode.equals("Air")) {
+            return new Air();
+        }
 
-        return new Air();
+        // don't silently fall back to a default: a typo like "Trian" would ship by the wrong mode
+        throw new IllegalArgumentException("Unknown logistics mode: " + mode);
     }
 }
 

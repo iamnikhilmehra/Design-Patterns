@@ -91,8 +91,7 @@ class IndiaFactory: public RegionFactory{
             else if(gatewayType == "payu")
                     return new PayUGateway();
             else
-                throw invalid_argument("Unsupported Payment Gateway Type\n");
-            }
+                throw invalid_argument("Unsupported Payment Gateway Type");
         }
         Invoice* createInvoice() override{
             return new GSTInvoice();
@@ -107,8 +106,7 @@ class USFactory: public RegionFactory{
                 else if(gatewayType == "paypal")
                     return new PaypalGateway();
                 else
-                    throw invalid_argument("Unsupported Payment Gateway Type\n");
-            }
+                    throw invalid_argument("Unsupported Payment Gateway Type");
         }
         Invoice* createInvoice() override{
             return new USInvoice();
@@ -122,9 +120,13 @@ class CheckoutService{
     
   public:
         CheckoutService(RegionFactory* factory, string gatewayType){
-            this.paymentGateway = factory -> createPaymentGateway(gatewayType);
-            this.invoice = factory -> createInvoice();
+            this -> paymentGateway = factory -> createPaymentGateway(gatewayType);
+            this -> invoice = factory -> createInvoice();
         }
+
+        // owns raw pointers, so copying would double-delete them (rule of three)
+        CheckoutService(const CheckoutService&) = delete;
+        CheckoutService& operator=(const CheckoutService&) = delete;
         void completeOrder(double amount){
             paymentGateway -> processPayment(amount);
             invoice -> generateInvoice();

@@ -29,7 +29,7 @@ class InvoiceService {
 public:
     void calculate(TaxCalculator* taxCalculator, double amount) {
         double total = taxCalculator->amountAfterTax(amount);
-        cout << "Amount after tax: ₹" << total << endl;
+        cout << "Amount after tax: " << total << endl;
     }
 };
 

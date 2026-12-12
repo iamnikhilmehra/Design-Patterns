@@ -1,4 +1,6 @@
 //1. Eager Initialization (Thread-safe)
+// Caveat: if another global object's constructor calls getInstance() from a different .cpp file,
+// `instance` may not be constructed yet (static initialization order fiasco). Meyers (#4) avoids this.
 #include <iostream>
 using namespace std;
 
@@ -109,7 +111,7 @@ int main() {
 
 //4. Meyers Singleton (Modern C++) 
 #include <iostream>
-using namespace std;v
+using namespace std;
 
 class JudgeAnalytics {
 
@@ -118,9 +120,13 @@ private:
     JudgeAnalytics() {}
 
 public:
+    // without these, `JudgeAnalytics copy = JudgeAnalytics::getInstance();` creates a second object
+    JudgeAnalytics(const JudgeAnalytics&) = delete;
+    JudgeAnalytics& operator=(const JudgeAnalytics&) = delete;
 
     static JudgeAnalytics& getInstance() {
 
+        // thread-safe since C++11: a function-local static is initialized exactly once
         static JudgeAnalytics instance;
 
         return instance;

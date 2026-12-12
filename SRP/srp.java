@@ -23,7 +23,7 @@ class InvoicePrinter {
     }
 }
 
-public class Main {
+class Main {
     public static void main(String[] args) {
 
         InvoiceService invoiceService = new InvoiceService();

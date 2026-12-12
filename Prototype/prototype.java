@@ -24,7 +24,7 @@ import java.lang.*;
 import java.io.*;
 
 interface EmailTemplate extends Cloneable{
-    EmailTemplate clone(); //Deep copy recommended
+    EmailTemplate clone(); // super.clone() is a shallow copy: fine here since String is immutable, deep-copy mutable fields (lists, objects)
     void setContent(String content);
     void send(String to);
 }
@@ -66,7 +66,12 @@ class EmailRegistry{
     }
     
     public static EmailTemplate getTemplate(String type){
-        return templates.get(type).clone();
+        EmailTemplate prototype = templates.get(type);
+        if (prototype == null) {
+            // templates.get() returns null for unknown keys, which used to throw a NullPointerException
+            throw new IllegalArgumentException("Template not found: " + type);
+        }
+        return prototype.clone();
     }
 }
 
