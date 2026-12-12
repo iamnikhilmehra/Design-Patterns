@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <stdexcept>
 
 using namespace std;
 
@@ -42,8 +43,12 @@ public:
         else if (mode == "Road") {
             return new Road();
         }
+        else if (mode == "Train") {
+            return new Train();
+        }
 
-        return new Train();
+        // don't silently fall back to a default: a typo like "Trian" would ship by the wrong mode
+        throw invalid_argument("Unknown logistics mode: " + mode);
     }
 };
 

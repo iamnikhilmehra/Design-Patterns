@@ -31,7 +31,7 @@ class RecommendationAlgorithm {
     }
 }
 
-public class Main {
+class Main {
 
     public static void main(String[] args) {
 
@@ -39,5 +39,7 @@ public class Main {
             new RecommendationAlgorithm(new TrendingRecommendation());
 
         recommendationAlgorithm.recommend();
+
+        new RecommendationAlgorithm(new RecentRecommendation()).recommend();
     }
 }

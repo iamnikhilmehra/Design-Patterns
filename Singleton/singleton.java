@@ -19,7 +19,7 @@ class JudgeAnalytics{
     }
 }
 
-public class Main{
+class Main{
     public static void main(String[] args){
         JudgeAnalytics judgeAnalytics = JudgeAnalytics.getInstance();
         JudgeAnalytics judgeAnalytics2 = JudgeAnalytics.getInstance();
@@ -45,7 +45,7 @@ class JudgeAnalytics {
     }
 }
 
-public class Main {
+class Main {
     public static void main(String[] args) {
         JudgeAnalytics judgeAnalytics1 = JudgeAnalytics.getInstance();
         JudgeAnalytics judgeAnalytics2 = JudgeAnalytics.getInstance();
@@ -118,7 +118,7 @@ class JudgeAnalytics {
 
 */
 
-public class Main {
+class Main {
 
     public static void main(String[] args) {
 

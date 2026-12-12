@@ -23,11 +23,11 @@ class InvoiceService {
 
     public void calculate(TaxCalculator taxCalculator, double amount) {
         double total = taxCalculator.amountAfterTax(amount);
-        System.out.println("Amount after tax: ₹" + total);
+        System.out.println("Amount after tax: " + total);
     }
 }
 
-public class Main {
+class Main {
 
     public static void main(String[] args) {
 

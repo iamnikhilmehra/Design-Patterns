@@ -19,7 +19,8 @@ class BurgerMeal{
         this.bunType = builder.bunType;
         this.patty = builder.patty;
         this.hasCheese = builder.hasCheese;
-        this.toppings = builder.toppings;
+        // defensive copy: otherwise the caller can still change the list after build()
+        this.toppings = builder.toppings == null ? List.of() : List.copyOf(builder.toppings);
         this.side = builder.side;
         this.drink = builder.drink;
     }

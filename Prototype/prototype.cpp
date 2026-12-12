@@ -7,7 +7,7 @@ using namespace std;
 // Prototype
 class EmailTemplate {
 public:
-    virtual EmailTemplate* clone() = 0;
+    virtual EmailTemplate* clone() const = 0;
 
     virtual void setContent(string content) = 0;
     virtual void send(string to) = 0;
@@ -27,7 +27,7 @@ public:
         content = "Hi, Thanks for joining us!";
     }
 
-    EmailTemplate* clone() override {
+    EmailTemplate* clone() const override {
         return new WelcomeEmail(*this);
     }
 
@@ -59,8 +59,12 @@ public:
 };
 
 // Register prototype
+// A static object instead of `new WelcomeEmail()`: the heap version was never deleted (memory leak).
+// It's defined before `templates` in this file, so it's constructed first.
+static WelcomeEmail welcomePrototype;
+
 unordered_map<string, EmailTemplate*> EmailRegistry::templates = {
-    {"Welcome", new WelcomeEmail()}
+    {"Welcome", &welcomePrototype}
 };
 
 int main() {

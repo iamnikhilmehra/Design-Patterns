@@ -37,7 +37,7 @@ class RecommendationAlgorithm{
         void recommend(){
             recommendationStrategy -> recommend();
         }
-}
+};
 
 int main(){
     RecommendationAlgorithm algo(new TrendingRecommendation());
@@ -122,7 +122,7 @@ class Driver: public DriverInterface{
     }
     
     void drive() override{
-         cout << "Driver the car or bike\n";
+         cout << "Drive the car or bike\n";
     }
     
     void endRide() override{
@@ -163,7 +163,7 @@ class Driver implements DriverInterface{
     
     @Override
     public void drive(){
-        System.out.println("Driver the car or bike");
+        System.out.println("Drive the car or bike");
     }
     
     @Override
@@ -219,14 +219,14 @@ class Notification{
 
 
 class TextNotification extends Notification{
-    @override
+    @Override
     public void send(){
         System.out.println("Text sent");
     }
 }
 
 class WhatsappNotification extends Notification{
-    @override
+    @Override
     public void send(){
         System.out.println("WhatsappNotification sent");
     }
@@ -239,7 +239,7 @@ class Codechef
 	{
 // 		Notification notification = new Notification();
 // 		notification.send();
-        notification notification = new TextNotification();
+        Notification notification = new TextNotification();
         notification.send();
         
 	}
@@ -248,8 +248,7 @@ class Codechef
 */
 
 
-/
-*
+/*
 //Java and C++ OCP implementation
 
 // interface TaxCalculator{
@@ -258,7 +257,7 @@ class Codechef
 
 // class IndianTax implements TaxCalculator{
 //     public double amountAfterTax(double amount){
-//         return (0.18 + amount) * amount;
+//         return amount + (amount * 0.18);
 //     }
 // }
 
@@ -279,7 +278,7 @@ class Codechef
 // class IndianTax:public TaxCalculator{
 //     public:
 //         double amountAfterTax(double amount) override{
-//             return (0.18 + amount) * amount;
+//             return amount + (amount * 0.18);
 //         }
 // };
 
@@ -294,8 +293,7 @@ class Codechef
 // };
 
 
-*
-/
+*/
 
 
 

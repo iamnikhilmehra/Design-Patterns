@@ -36,9 +36,14 @@ public:
 };
 
 int main() {
-    RecommendationAlgorithm algo(new TrendingRecommendation());
-
+    // stack objects: no `new`, so nothing to delete (the old version leaked the strategy)
+    TrendingRecommendation trending;
+    RecommendationAlgorithm algo(&trending);
     algo.recommend();
+
+    RecentRecommendation recent;
+    RecommendationAlgorithm algo2(&recent);
+    algo2.recommend();
 
     return 0;
 }
